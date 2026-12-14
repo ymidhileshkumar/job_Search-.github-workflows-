@@ -1,0 +1,35 @@
+PD Jobs Pipeline
+Free pipeline that collects Physical Design openings for freshers and writes
+them to jobs.csv.
+
+Files
+pd_jobs.py - collector and filter
+
+.github/workflows/pd-jobs.yml - daily scheduled run
+
+jobs.csv - output (created on first run)
+
+Setup
+Create a public GitHub repo and add these files.
+
+Register at https://developer.adzuna.com/ (free) and get an App ID + Key.
+
+In repo Settings > Secrets and variables > Actions, add:
+
+ADZUNA_APP_ID
+
+ADZUNA_APP_KEY
+
+Enable Actions. It runs daily at 08:00 IST.
+
+Customise
+Add company boards to GREENHOUSE_BOARDS or LEVER_BOARDS.
+
+Add VLSI job RSS feeds to RSS_FEEDS.
+
+Tune TITLE_KEYWORDS, FRESHER_KEYWORDS, EXCLUDE_KEYWORDS to change matches.
+
+Optional: Telegram alerts
+Add a step that reads new rows from jobs.csv and posts them via
+https://api.telegram.org/bot<TOKEN>/sendMessage using a bot from BotFather.
+Keep the token in repo secrets.
